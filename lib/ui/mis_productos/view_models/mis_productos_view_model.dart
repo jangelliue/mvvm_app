@@ -5,7 +5,7 @@ import 'package:mvvm_app/data/repositories/mis_productos_repository.dart';
 import 'package:mvvm_app/domain/models/producto_campesino.dart';
 
 class MisProductosViewModel extends ChangeNotifier {
-  MisProductosViewModel(this._repository, {required String uid}) : _uid = uid {
+  MisProductosViewModel(this._repository, {required this._uid}) {
     _suscripcion = _repository.observarPorDueno(_uid).listen(
       (lista) {
         _productos = List<ProductoCampesino>.unmodifiable(lista);
