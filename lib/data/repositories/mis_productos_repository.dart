@@ -49,4 +49,8 @@ class MisProductosRepository {
       descripcion: descripcion,
     );
   }
+
+  Future<void> eliminar(String id) {
+    return _service.eliminar(id);
+  }
 }

@@ -46,4 +46,8 @@ class MisProductosService {
 
     await _coleccion.doc(id).update(datos);
   }
+
+  Future<void> eliminar(String id) async {
+    await _coleccion.doc(id).delete();
+  }
 }
