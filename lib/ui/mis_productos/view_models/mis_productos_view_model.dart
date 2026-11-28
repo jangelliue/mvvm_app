@@ -45,6 +45,41 @@ class MisProductosViewModel extends ChangeNotifier {
     required String unidad,
     required String stock,
     required String descripcion,
+  }) {
+    return _guardar(
+      nombre: nombre,
+      precio: precio,
+      unidad: unidad,
+      stock: stock,
+      descripcion: descripcion,
+    );
+  }
+
+  Future<bool> actualizar({
+    required String id,
+    required String nombre,
+    required String precio,
+    required String unidad,
+    required String stock,
+    required String descripcion,
+  }) {
+    return _guardar(
+      id: id,
+      nombre: nombre,
+      precio: precio,
+      unidad: unidad,
+      stock: stock,
+      descripcion: descripcion,
+    );
+  }
+
+  Future<bool> _guardar({
+    String? id,
+    required String nombre,
+    required String precio,
+    required String unidad,
+    required String stock,
+    required String descripcion,
   }) async {
     if (_guardando || _cerrado) return false;
 
@@ -75,14 +110,25 @@ class MisProductosViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      await _repository.crear(
-        duenoId: _uid,
-        nombre: nombreLimpio,
-        precio: precioNumero,
-        unidad: unidad.trim(),
-        stock: stockNumero,
-        descripcion: descripcion.trim(),
-      );
+      if (id == null) {
+        await _repository.crear(
+          duenoId: _uid,
+          nombre: nombreLimpio,
+          precio: precioNumero,
+          unidad: unidad.trim(),
+          stock: stockNumero,
+          descripcion: descripcion.trim(),
+        );
+      } else {
+        await _repository.actualizar(
+          id: id,
+          nombre: nombreLimpio,
+          precio: precioNumero,
+          unidad: unidad.trim(),
+          stock: stockNumero,
+          descripcion: descripcion.trim(),
+        );
+      }
       return true;
     } catch (_) {
       _errorGuardado = 'No se pudo guardar el producto.';
