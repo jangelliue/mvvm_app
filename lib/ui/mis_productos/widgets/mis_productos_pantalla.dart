@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mvvm_app/ui/mis_productos/view_models/mis_productos_view_model.dart';
+import 'package:mvvm_app/ui/mis_productos/widgets/crear_producto_pantalla.dart';
 
 class MisProductosPantalla extends StatefulWidget {
   const MisProductosPantalla({super.key, required this.viewModel});
@@ -23,6 +24,17 @@ class _MisProductosPantallaState extends State<MisProductosPantalla> {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Mis productos campesino')),
+      floatingActionButton: FloatingActionButton(
+        tooltip: 'Nuevo producto',
+        onPressed: () {
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => CrearProductoPantalla(viewModel: vm),
+            ),
+          );
+        },
+        child: const Icon(Icons.add),
+      ),
       body: ListenableBuilder(
         listenable: vm,
         builder: (context, _) {
