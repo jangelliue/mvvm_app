@@ -13,4 +13,22 @@ class MisProductosRepository {
       ],
     );
   }
+
+  Future<void> crear({
+    required String duenoId,
+    required String nombre,
+    required int precio,
+    required String unidad,
+    required int stock,
+    required String descripcion,
+  }) {
+    return _service.crear(
+      duenoId: duenoId,
+      nombre: nombre,
+      precio: precio,
+      unidad: unidad,
+      stock: stock,
+      descripcion: descripcion,
+    );
+  }
 }
