@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mvvm_app/domain/models/producto_campesino.dart';
 import 'package:mvvm_app/ui/mis_productos/view_models/mis_productos_view_model.dart';
 import 'package:mvvm_app/ui/mis_productos/widgets/crear_producto_pantalla.dart';
 
@@ -16,6 +17,44 @@ class _MisProductosPantallaState extends State<MisProductosPantalla> {
   void dispose() {
     widget.viewModel.dispose();
     super.dispose();
+  }
+
+  Future<void> _confirmarEliminar(ProductoCampesino producto) async {
+    final vm = widget.viewModel;
+
+    final confirmado = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: const Text('Eliminar producto'),
+          content: Text(
+            '¿Seguro que quieres eliminar "${producto.nombre}"? '
+            'Esta acción no se puede deshacer.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: const Text('Cancelar'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: const Text('Eliminar'),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (confirmado != true) return;
+
+    final eliminado = await vm.eliminar(producto.id);
+
+    if (!mounted) return;
+    if (!eliminado && vm.errorEliminar != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(vm.errorEliminar!)),
+      );
+    }
   }
 
   @override
@@ -63,7 +102,18 @@ class _MisProductosPantallaState extends State<MisProductosPantalla> {
               return ListTile(
                 title: Text(producto.nombre),
                 subtitle: Text('Stock: ${producto.stock} ${producto.unidad}'),
-                trailing: Text('\$${producto.precio}'),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text('\$${producto.precio}'),
+                    IconButton(
+                      tooltip: 'Eliminar',
+                      icon: const Icon(Icons.delete_outline),
+                      onPressed:
+                          vm.guardando ? null : () => _confirmarEliminar(producto),
+                    ),
+                  ],
+                ),
                 onTap: () {
                   Navigator.of(context).push(
                     MaterialPageRoute<void>(
