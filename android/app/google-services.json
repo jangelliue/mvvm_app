@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "270471385386",
+    "project_id": "clase-nube-74f30",
+    "storage_bucket": "clase-nube-74f30.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:270471385386:android:9f33b5cd753513d2a6ce53",
+        "android_client_info": {
+          "package_name": "co.edu.iue.clase_nube_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBUhkhKExh_4IEyEOqYRsyIqBJO0qzETyc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:270471385386:android:6c51231c596c3b8fa6ce53",
+        "android_client_info": {
+          "package_name": "co.edu.iue.mvvm_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBUhkhKExh_4IEyEOqYRsyIqBJO0qzETyc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
