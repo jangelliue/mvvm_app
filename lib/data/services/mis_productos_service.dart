@@ -7,4 +7,24 @@ class MisProductosService {
   Stream<QuerySnapshot<Map<String, dynamic>>> observarPorDueno(String uid) {
     return _coleccion.where('duenoId', isEqualTo: uid).snapshots();
   }
+
+  Future<void> crear({
+    required String duenoId,
+    required String nombre,
+    required int precio,
+    required String unidad,
+    required int stock,
+    required String descripcion,
+  }) async {
+    final datos = <String, dynamic>{
+      'duenoId': duenoId,
+      'nombre': nombre,
+      'precio': precio,
+      'unidad': unidad,
+      'stock': stock,
+      'descripcion': descripcion,
+    };
+
+    await _coleccion.add(datos);
+  }
 }
