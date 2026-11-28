@@ -64,6 +64,16 @@ class _MisProductosPantallaState extends State<MisProductosPantalla> {
                 title: Text(producto.nombre),
                 subtitle: Text('Stock: ${producto.stock} ${producto.unidad}'),
                 trailing: Text('\$${producto.precio}'),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => CrearProductoPantalla(
+                        viewModel: vm,
+                        producto: producto,
+                      ),
+                    ),
+                  );
+                },
               );
             },
           );
