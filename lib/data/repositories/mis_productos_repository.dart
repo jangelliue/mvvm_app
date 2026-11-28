@@ -31,4 +31,22 @@ class MisProductosRepository {
       descripcion: descripcion,
     );
   }
+
+  Future<void> actualizar({
+    required String id,
+    required String nombre,
+    required int precio,
+    required String unidad,
+    required int stock,
+    required String descripcion,
+  }) {
+    return _service.actualizar(
+      id: id,
+      nombre: nombre,
+      precio: precio,
+      unidad: unidad,
+      stock: stock,
+      descripcion: descripcion,
+    );
+  }
 }
