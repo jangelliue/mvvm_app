@@ -32,12 +32,14 @@ class MisProductosViewModel extends ChangeNotifier {
   bool _guardando = false;
   bool _cerrado = false;
   String? _errorGuardado;
+  String? _errorEliminar;
 
   List<ProductoCampesino> get productos => _productos;
   bool get cargando => _cargando;
   String? get error => _error;
   bool get guardando => _guardando;
   String? get errorGuardado => _errorGuardado;
+  String? get errorEliminar => _errorEliminar;
 
   Future<bool> crear({
     required String nombre,
@@ -71,6 +73,25 @@ class MisProductosViewModel extends ChangeNotifier {
       stock: stock,
       descripcion: descripcion,
     );
+  }
+
+  Future<bool> eliminar(String id) async {
+    if (_guardando || _cerrado) return false;
+
+    _guardando = true;
+    _errorEliminar = null;
+    notifyListeners();
+
+    try {
+      await _repository.eliminar(id);
+      return true;
+    } catch (_) {
+      _errorEliminar = 'No se pudo eliminar el producto.';
+      return false;
+    } finally {
+      _guardando = false;
+      if (!_cerrado) notifyListeners();
+    }
   }
 
   Future<bool> _guardar({
