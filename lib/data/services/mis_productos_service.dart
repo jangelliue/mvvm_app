@@ -27,4 +27,23 @@ class MisProductosService {
 
     await _coleccion.add(datos);
   }
+
+  Future<void> actualizar({
+    required String id,
+    required String nombre,
+    required int precio,
+    required String unidad,
+    required int stock,
+    required String descripcion,
+  }) async {
+    final datos = <String, dynamic>{
+      'nombre': nombre,
+      'precio': precio,
+      'unidad': unidad,
+      'stock': stock,
+      'descripcion': descripcion,
+    };
+
+    await _coleccion.doc(id).update(datos);
+  }
 }
